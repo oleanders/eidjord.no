@@ -26,7 +26,7 @@ steps:
     filename: 'elm-app'
     arguments: build
 
-task: ArchiveFiles@1
+- task: ArchiveFiles@1
     inputs:
       rootFolder: '$(System.DefaultWorkingDirectory)\build'
       includeRootFolder: 'false'
