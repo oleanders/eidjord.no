@@ -26,8 +26,8 @@ steps:
     filename: 'elm-app'
     arguments: build
 
-- task: ArchiveFiles@1
+- task: PublishBuildArtifacts@1
   inputs:
-    rootFolder: '$(System.DefaultWorkingDirectory)\build'
-    includeRootFolder: 'false'
-    archiveFile: '$(Build.ArtifactStagingDirectory)\eidjord.no.$(Build.BuildNumber).zip'
+    PathtoPublish: build
+    ArtifactName: drop
+    publishLocation: Container
