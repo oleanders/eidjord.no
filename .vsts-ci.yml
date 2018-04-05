@@ -27,7 +27,7 @@ steps:
     arguments: build
 
 - task: ArchiveFiles@1
-    inputs:
-      rootFolder: '$(System.DefaultWorkingDirectory)\build'
-      includeRootFolder: 'false'
-      archiveFile: '$(Build.ArtifactStagingDirectory)\eidjord.no.$(Build.BuildNumber).zip'
+  inputs:
+    rootFolder: '$(System.DefaultWorkingDirectory)\build'
+    includeRootFolder: 'false'
+    archiveFile: '$(Build.ArtifactStagingDirectory)\eidjord.no.$(Build.BuildNumber).zip'
