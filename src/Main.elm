@@ -36,7 +36,7 @@ update msg model =
 view : Model -> Html Msg
 view model =
     div []
-        [ h1 [] [ text "eidjord.no" ]
+        [ h1 [] [ text "Eidjord" ]
         ]
 
 
