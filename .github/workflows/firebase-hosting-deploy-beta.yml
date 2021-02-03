@@ -13,10 +13,10 @@ jobs:
 
       - name: Building elm app
         run: |
-          npm i -g elm
-          npm i -g create-elm-app
-          elm-app install
-          elm-app build
+          npm i elm
+          npm i create-elm-app
+          npx elm-app install
+          npx elm-app build
 
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
