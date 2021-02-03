@@ -1,0 +1,27 @@
+name: Build and deploy to Firebase - beta.eidjord.no
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build_and_preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Building elm app
+        run: |
+          npm i -g elm
+          npm i -g create-elm-app
+          elm-app install
+          elm-app build
+
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: '${{ secrets.GITHUB_TOKEN }}'
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_BETA_EIDJORD_NO }}'
+          projectId: beta-eidjord-no
+        env:
+          FIREBASE_CLI_PREVIEWS: hostingchannels
