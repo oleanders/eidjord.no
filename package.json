@@ -1,0 +1,7 @@
+{
+    "name": "eidjord.no",
+    "version": "1.0.0",
+    "devDependencies": {
+        "create-elm-app": "latest"
+    }
+}
