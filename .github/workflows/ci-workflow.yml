@@ -1,0 +1,26 @@
+name: Build and deploy to Firebase - beta.eidjord.no
+
+on: 
+  push: 
+    branches: 
+      - master
+
+jobs:
+  deploy: 
+    name: Deploy
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v1
+      
+      - name: Build eidjord.no
+        run: |
+          npm ci
+          npx elm-app build
+      
+      - name: Publish to beta.eidjord.no
+        run: |
+          npx firebase eidjord-no-beta
+          npx firebase deploy
+        env:
+          FIREBASE_TOKEN: ${{secrets.FIREBASE_SERVICE_ACCOUNT_BETA_EIDJORD_NO}}

@@ -1,7 +1,9 @@
 module Main exposing (..)
 
+import Browser
 import Html exposing (Html, text, div, h1, img)
 import Html.Attributes exposing (src)
+import Html exposing (p)
 
 
 ---- MODEL ----
@@ -34,9 +36,10 @@ update msg model =
 
 
 view : Model -> Html Msg
-view model =
+view _ =
     div []
-        [ h1 [] [ text "Eidjord" ]
+        [ h1 [] [ text "Eidjord.no" ]
+        , p [][ text "..."]
         ]
 
 
@@ -44,11 +47,11 @@ view model =
 ---- PROGRAM ----
 
 
-main : Program Never Model Msg
+main : Program () Model Msg
 main =
-    Html.program
+    Browser.element
         { view = view
-        , init = init
+        , init = \_ -> init
         , update = update
         , subscriptions = always Sub.none
         }

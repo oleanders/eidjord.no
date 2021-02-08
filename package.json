@@ -1,7 +1,11 @@
 {
-    "name": "eidjord.no",
-    "version": "1.0.0",
-    "devDependencies": {
-        "create-elm-app": "latest"
-    }
+ "name": "eidjord.no",
+ "version": "1.0.0",
+ "devDependencies": {
+  "create-elm-app": "^5.22.0"
+ },
+ "dependencies": {
+  "firebase": "^8.2.6",
+  "firebase-tools": "^9.3.0"
+ }
 }
