@@ -1,7 +1,7 @@
 {
   "hosting": [
     {
-      "target": "beta",
+      "site": "eidjord-no-beta",
       "public": "build",
       "ignore": [
         "firebase.json",
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "target": "prod",
+      "site": "eidjord-no",
       "public": "build",
       "ignore": [
         "firebase.json",
