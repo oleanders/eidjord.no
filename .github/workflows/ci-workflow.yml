@@ -20,7 +20,7 @@ jobs:
       
       - name: Publish to beta.eidjord.no
         run: |
-          npx firebase eidjord-no-beta
+          npx firebase use eidjord-no-beta
           npx firebase deploy
         env:
           FIREBASE_TOKEN: ${{secrets.FIREBASE_SERVICE_ACCOUNT_BETA_EIDJORD_NO}}
