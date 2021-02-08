@@ -21,6 +21,7 @@ jobs:
       - name: Publish to beta.eidjord.no
         run: |
           npx firebase use eidjord-no
-          npx firebase deploy --only hosting:eidjord-no-beta
+          npx firebase target:apply hosting beta eidjord-no-beta
+          npx firebase deploy --only hosting:beta
         env:
           FIREBASE_TOKEN: ${{secrets.firebase_token}}
