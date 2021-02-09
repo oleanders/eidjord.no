@@ -4,5 +4,7 @@
 
 `elm-app build`
 
-Test: https://beta.eidjord.no
-Prod: https://eidjord.no
+| | |
+|------|--------------------------|
+| Test | https://beta.eidjord.no |
+| Prod | https://eidjord.no |
