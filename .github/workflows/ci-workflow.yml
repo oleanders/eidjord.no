@@ -10,16 +10,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v1
-      
       - name: Build eidjord.no
         run: |
           npm ci
           npx elm-app build
+      - uses: actions/upload-artifact@master
+        with:
+          name: build
+          path: build
   
   publish-beta:      
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - uses: actions/download-artifact@master
+        with:
+          name: build
+          path: build
       - name: Publish to beta.eidjord.no
         run: |
           npx firebase use eidjord-no
@@ -29,8 +36,12 @@ jobs:
 
   publish-prod:      
     runs-on: ubuntu-latest
-    needs: build
+    needs: publish-beta
     steps:
+      - uses: actions/download-artifact@master
+        with:
+          name: build
+          path: build
       - name: Publish to eidjord.no
         run: |
           npx firebase use eidjord-no
