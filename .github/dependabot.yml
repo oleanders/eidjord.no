@@ -1,0 +1,12 @@
+version: 2
+updates:
+- package-ecosystem: elm
+  directory: "/"
+  schedule:
+    interval: daily
+  reviewers: "oleanders"
+- package-ecosystem: npm
+  directory: "/"
+  schedule:
+    interval: daily
+  reviewers: "oleanders"
