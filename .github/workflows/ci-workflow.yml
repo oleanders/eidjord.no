@@ -28,11 +28,13 @@ jobs:
           name: build
           path: build
       - name: Publish to beta.eidjord.no
-        run: |
-          npx firebase use eidjord-no
-          npx firebase deploy --only hosting:eidjord-no-beta
+        uses: w9jds/firebase-action@master
+        with:
+          args: deploy --only hosting:eidjord-no-beta
         env:
           FIREBASE_TOKEN: ${{secrets.firebase_token}}
+          PROJECT_ID: eidjord-no
+
 
   publish-prod:      
     runs-on: ubuntu-latest
@@ -43,8 +45,9 @@ jobs:
           name: build
           path: build
       - name: Publish to eidjord.no
-        run: |
-          npx firebase use eidjord-no
-          npx firebase deploy --only hosting:eidjord-no
+        uses: w9jds/firebase-action@master
+        with:
+          args: deploy --only hosting:eidjord-no
         env:
           FIREBASE_TOKEN: ${{secrets.firebase_token}}
+          PROJECT_ID: eidjord-no
