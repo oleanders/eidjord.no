@@ -17,7 +17,9 @@ jobs:
       - uses: actions/upload-artifact@master
         with:
           name: build
-          path: build
+          path: |
+            build/
+            firebase.json
   
   publish-beta:      
     runs-on: ubuntu-latest
@@ -26,7 +28,7 @@ jobs:
       - uses: actions/download-artifact@master
         with:
           name: build
-          path: build
+          path: .
       - name: Publish to beta.eidjord.no
         uses: w9jds/firebase-action@master
         with:
@@ -43,7 +45,7 @@ jobs:
       - uses: actions/download-artifact@master
         with:
           name: build
-          path: build
+          path: .
       - name: Publish to eidjord.no
         uses: w9jds/firebase-action@master
         with:
