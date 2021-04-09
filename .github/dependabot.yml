@@ -4,9 +4,12 @@ updates:
   directory: "/"
   schedule:
     interval: daily
-  reviewers: "oleanders"
+  reviewers: 
+    - "oleanders"
+  
 - package-ecosystem: npm
   directory: "/"
   schedule:
     interval: daily
-  reviewers: "oleanders"
+  reviewers: 
+    - "oleanders"
