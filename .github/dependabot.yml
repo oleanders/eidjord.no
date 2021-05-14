@@ -3,13 +3,20 @@ updates:
 - package-ecosystem: elm
   directory: "/"
   schedule:
-    interval: weekly
+    interval: "weekly"
   assignees: 
     - "oleanders"
   
 - package-ecosystem: npm
   directory: "/"
   schedule:
-    interval: weekly
+    interval: "weekly"
+  assignees: 
+    - "oleanders"
+
+- package-ecosystem: "github-actions"
+  directory: "/"
+  schedule:
+    interval: "weekly"
   assignees: 
     - "oleanders"
