@@ -1,0 +1,5 @@
+# Configuration for probot-auto-merge - https://github.com/bobvanderlinden/probot-auto-merge
+requiredLabels:
+  - auto-merge
+
+reportStatus: true
