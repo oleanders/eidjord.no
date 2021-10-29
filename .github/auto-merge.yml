@@ -3,3 +3,5 @@ requiredLabels:
   - auto-merge
 
 reportStatus: true
+deleteBranchAfterMerge: true
+mergeMethod: squash
