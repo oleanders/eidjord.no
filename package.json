@@ -6,6 +6,6 @@
  },
  "dependencies": {
    "firebase": "^9.5.0",
-   "firebase-tools": "^9.22.0"
+   "firebase-tools": "^9.23.0"
  }
 }
