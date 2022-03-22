@@ -5,7 +5,7 @@
   "create-elm-app": "^5.22.0"
  },
  "dependencies": {
-   "firebase": "^9.6.8",
+   "firebase": "^9.6.9",
    "firebase-tools": "^10.4.1"
  }
 }
