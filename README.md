@@ -1,8 +1,8 @@
 # eidjord.no
 
-`elm-app start`
+`npm start`
 
-`elm-app build`
+`npm build`
 
 | | |
 |------|--------------------------|

@@ -13,12 +13,13 @@ jobs:
       - name: Build eidjord.no
         run: |
           npm ci
-          npx elm-app build
+          npm build
+
       - uses: actions/upload-artifact@master
         with:
           name: build
           path: |
-            build/
+            dist/
             firebase.json
   
   publish-beta:      
@@ -29,6 +30,7 @@ jobs:
         with:
           name: build
           path: .
+
       - name: Publish to beta.eidjord.no
         uses: w9jds/firebase-action@master
         with:
@@ -46,6 +48,7 @@ jobs:
         with:
           name: build
           path: .
+          
       - name: Publish to eidjord.no
         uses: w9jds/firebase-action@master
         with:

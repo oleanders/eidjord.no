@@ -1,11 +1,20 @@
 {
  "name": "eidjord.no",
  "version": "1.0.0",
+ "source": "public/index.html",
+ "scripts" : {
+    "start": "npx parcel",
+    "build": "npx parcel build"
+
+ },
  "devDependencies": {
-  "create-elm-app": "^5.22.0"
+  "@parcel/packager-raw-url": "^2.7.0",
+  "@parcel/transformer-elm": "^2.7.0",
+  "@parcel/transformer-webmanifest": "^2.7.0",
+  "elm": "^0.19.1-5",
+  "parcel": "latest"
  },
  "dependencies": {
-   "firebase": "^9.9.4",
-   "firebase-tools": "^11.8.0"
+  "firebase": "^9.9.4"
  }
 }

@@ -1,9 +1,9 @@
 module Main exposing (..)
 
 import Browser
-import Html exposing (Html, text, div, h1, img)
+import Html exposing (Html, div, h1, img, p, text)
 import Html.Attributes exposing (src)
-import Html exposing (p)
+
 
 
 ---- MODEL ----
@@ -39,7 +39,7 @@ view : Model -> Html Msg
 view _ =
     div []
         [ h1 [] [ text "Eidjord.no" ]
-        , p [][ text "..."]
+        , p [] [ text "..." ]
         ]
 
 
