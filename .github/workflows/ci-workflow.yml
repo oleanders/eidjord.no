@@ -13,7 +13,7 @@ jobs:
       - name: Build eidjord.no
         run: |
           npm ci
-          npm build
+          npm run build
 
       - uses: actions/upload-artifact@master
         with:
