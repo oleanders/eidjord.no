@@ -1,6 +1,10 @@
 # eidjord.no
 
+## How to run localy
+
 `npm start`
+
+## How to build
 
 `npm build`
 
