@@ -1,8 +1,7 @@
 module Main exposing (..)
 
 import Browser
-import Html exposing (Html, div, h1, img, p, text)
-import Html.Attributes exposing (src)
+import Html exposing (Html, div, h1, p, text)
 
 
 
@@ -27,7 +26,7 @@ type Msg
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
-update msg model =
+update _ model =
     ( model, Cmd.none )
 
 
