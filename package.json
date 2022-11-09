@@ -9,13 +9,13 @@
   "copy_static": "cp -r static/* dist/"
  },
  "devDependencies": {
-  "@parcel/packager-raw-url": "^2.7.0",
+  "@parcel/packager-raw-url": "^2.8.0",
   "@parcel/transformer-elm": "^2.7.0",
   "@parcel/transformer-webmanifest": "^2.7.0",
   "elm": "^0.19.1-5",
   "parcel": "latest"
  },
  "dependencies": {
-  "firebase": "^9.12.1"
+  "firebase": "^9.13.0"
  }
 }
