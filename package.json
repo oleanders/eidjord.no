@@ -2,10 +2,11 @@
  "name": "eidjord.no",
  "version": "1.0.0",
  "source": "public/index.html",
- "scripts" : {
-    "start": "npx parcel",
-    "build": "npx parcel build"
-
+ "scripts": {
+  "start": "(sleep 1; npm run copy_static) & npx parcel",
+  "build": "npx parcel build",
+  "postbuild": "npm run copy_static",
+  "copy_static": "cp -r static/* dist/"
  },
  "devDependencies": {
   "@parcel/packager-raw-url": "^2.7.0",

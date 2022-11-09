@@ -1,7 +1,8 @@
 module Main exposing (..)
 
 import Browser
-import Html exposing (Html, div, h1, p, text)
+import Html exposing (Html, div, h1, img, p, text)
+import Html.Attributes exposing (src, style, width)
 
 
 
@@ -37,8 +38,10 @@ update _ model =
 view : Model -> Html Msg
 view _ =
     div []
-        [ h1 [] [ text "Eidjord.no" ]
-        , p [] [ text "..." ]
+        [ h1 [] [ text "eidjord.no" ]
+        , p []
+            [ img [ src "hav.jpeg", style "width" "80%" ] []
+            ]
         ]
 
 
