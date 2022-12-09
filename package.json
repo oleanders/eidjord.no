@@ -16,6 +16,6 @@
   "parcel": "latest"
  },
  "dependencies": {
-  "firebase": "^9.14.0"
+  "firebase": "^9.15.0"
  }
 }
