@@ -10,10 +10,10 @@
  },
  "devDependencies": {
   "@parcel/packager-raw-url": "^2.8.1",
-  "@parcel/transformer-elm": "^2.8.0",
-  "@parcel/transformer-webmanifest": "^2.8.0",
+  "@parcel/transformer-elm": "^2.8.1",
+  "@parcel/transformer-webmanifest": "^2.8.1",
   "elm": "^0.19.1-5",
-  "parcel": "latest"
+  "parcel": "^2.8.1"
  },
  "dependencies": {
   "firebase": "^9.14.0"
