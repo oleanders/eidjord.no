@@ -14,7 +14,7 @@
   "@parcel/transformer-elm": "^2.9.1",
   "@parcel/transformer-webmanifest": "^2.9.1",
   "elm": "^0.19.1-5",
-  "parcel": "^2.9.1"
+  "parcel": "^2.9.2"
  },
  "dependencies": {
   "firebase": "^9.22.2"
