@@ -55,5 +55,5 @@ jobs:
         with:
           args: deploy --only hosting:eidjord-no
         env:
-          FIREBASE_TOKEN: ${{secrets.firebase_token}}
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
           PROJECT_ID: eidjord-no
