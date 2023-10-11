@@ -9,7 +9,7 @@
   "copy_static": "cp -r static/* dist/"
  },
  "devDependencies": {
-  "@parcel/packager-raw-url": "^2.9.3",
+  "@parcel/packager-raw-url": "^2.10.0",
   "@parcel/transformer-css": "^2.9.3",
   "@parcel/transformer-elm": "^2.9.3",
   "@parcel/transformer-webmanifest": "^2.9.3",
