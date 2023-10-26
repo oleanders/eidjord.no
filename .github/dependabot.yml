@@ -1,15 +1,7 @@
 version: 2
 updates:
-- package-ecosystem: elm
-  directory: "/"
-  schedule:
-    interval: "daily"
-  labels:
-    - "auto-merge"
-  assignees: 
-    - "oleanders"
   
-- package-ecosystem: npm
+- package-ecosystem: "npm"
   directory: "/"
   schedule:
     interval: "daily"
