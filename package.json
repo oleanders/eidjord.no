@@ -1,22 +1,27 @@
 {
- "name": "eidjord.no",
- "version": "1.0.0",
- "source": "public/index.html",
- "scripts": {
-  "start": "(sleep 1; npm run copy_static) & npx parcel",
-  "build": "npx parcel build",
-  "postbuild": "npm run copy_static",
-  "copy_static": "cp -r static/* dist/"
- },
- "devDependencies": {
-  "@parcel/packager-raw-url": "^2.10.1",
-  "@parcel/transformer-css": "^2.10.1",
-  "@parcel/transformer-elm": "^2.10.1",
-  "@parcel/transformer-webmanifest": "^2.10.1",
-  "elm": "^0.19.1-5",
-  "parcel": "^2.10.1"
- },
- "dependencies": {
-  "firebase": "^10.5.0"
- }
+  "name": "eidjord.no",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "react": "^18",
+    "react-dom": "^18",
+    "next": "13.5.6"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "autoprefixer": "^10",
+    "postcss": "^8",
+    "tailwindcss": "^3",
+    "eslint": "^8",
+    "eslint-config-next": "13.5.6"
+  }
 }

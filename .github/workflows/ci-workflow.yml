@@ -2,7 +2,7 @@ name: Build and deploy to Firebase - beta.eidjord.no
 
 on: 
   push: 
-    branches: 
+    branches-ignore: 
       - master
 
 jobs:
@@ -13,14 +13,13 @@ jobs:
       - name: Build eidjord.no
         run: |
           npm install
-          npm i --save-dev lightningcss-linux-x64-gnu
           npm run build
 
       - uses: actions/upload-artifact@master
         with:
           name: build
           path: |
-            dist/
+            out/
             firebase.json
   
   publish-beta:      
