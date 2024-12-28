@@ -7,6 +7,7 @@ updates:
     interval: "daily"
   labels:
     - "auto-merge"
+    - "npm"
   assignees: 
     - "oleanders"
 
@@ -16,5 +17,6 @@ updates:
     interval: "daily"
   labels:
     - "auto-merge"
+    - "github-actions"
   assignees: 
     - "oleanders"
