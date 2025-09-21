@@ -16,7 +16,7 @@ jobs:
         with:
           name: build
           path: |
-            out/
+            dist/
             firebase.json
   
   publish-beta:

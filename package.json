@@ -1,29 +1,29 @@
 {
   "name": "eidjord.no",
-  "version": "0.1.0",
-  "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
-  "dependencies": {
-    "@heroicons/react": "^2.2.0",
-    "heroicons": "^2.2.0",
-    "next": "15.5.3",
-    "react": "^19",
-    "react-dom": "^19"
+    "dist": "mkdir -p dist && cp -r public/* dist/",
+    "css": "postcss src/styles.css -o dist/styles.css",
+
+    "build:elm": "elm-watch make --optimize",
+    "build": "bun run dist && bun run css && bun run build:elm",
+        
+    "dev:elm": "elm-watch hot",
+    "start": "bun run dist && bun run css -w & bun run dev:elm"
   },
   "devDependencies": {
-    "@types/node": "^24",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "autoprefixer": "^10",
-    "eslint": "^9",
-    "eslint-config-next": "15.5.3",
-    "postcss": "^8",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "elm": "^0.19.1-6",
+    "elm-format": "^0.8.8",
+    "elm-watch": "^2.0.0-beta.7",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.1",
+    "postcss-import": "^16.1.1"
+  },
+  "dependencies": {
+    "bulma": "^1.0.4"
+  },
+  "postcss": {
+    "plugins": {
+      "postcss-import": {}
+    }
   }
 }
