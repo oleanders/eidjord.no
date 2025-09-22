@@ -1,29 +1,22 @@
 {
   "name": "eidjord.no",
   "scripts": {
-    "dist": "mkdir -p dist && cp -r public/* dist/",
-    "css": "postcss src/styles.css -o dist/styles.css",
-
+    "public": "mkdir -p dist && cp -r public/* dist/",
+    "scss": "sass --load-path=node_modules src/styles.scss dist/styles.css",
+    
     "build:elm": "elm-watch make --optimize",
-    "build": "bun run dist && bun run css && bun run build:elm",
-        
+    "build": "bun run public && bun run scss && bun run build:elm",
+    
     "dev:elm": "elm-watch hot",
-    "start": "bun run dist && bun run css -w & bun run dev:elm"
+    "start": "bun run public && bun run scss --watch & bun run dev:elm"
+  },
+  "dependencies": {
+    "@picocss/pico": "^2.1.1"
   },
   "devDependencies": {
     "elm": "^0.19.1-6",
     "elm-format": "^0.8.8",
     "elm-watch": "^2.0.0-beta.7",
-    "postcss": "^8.5.6",
-    "postcss-cli": "^11.0.1",
-    "postcss-import": "^16.1.1"
-  },
-  "dependencies": {
-    "bulma": "^1.0.4"
-  },
-  "postcss": {
-    "plugins": {
-      "postcss-import": {}
-    }
+    "sass": "^1.93.0"
   }
 }

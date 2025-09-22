@@ -1,0 +1,24 @@
+@use "sass:color";
+@use "@picocss/pico/scss/pico";
+
+$primary-color: #3e8ed0;
+
+nav {
+  background-color: $primary-color;
+  
+  a {
+    color: white;
+    
+    &:hover {
+      background-color: color.adjust($primary-color, $lightness: -10%);
+    }
+  }
+}
+
+article.card {
+  transition: transform 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
