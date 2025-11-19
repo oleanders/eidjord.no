@@ -137,7 +137,7 @@ viewForsidenContent =
                     [ article []
                         [ p [] [ text "Eidjord er et lite sted i Høvåg, i Lillesand kommune i Agder. Området ligger vakkert til ved sjøen, omgitt av skog, åker og skjærgård." ]
                         , p [] [ text "Høvåg har lange tradisjoner knyttet til fiske og jordbruk, og Eidjord bærer preg av dette landskapet med gårdsdrift og nærhet til naturen." ]
-                        , p [] [ text "Stedet er stille og rolig, men med kort vei til Lillesand sentrum og større tettsteder i regionen." ]
+                        , p [] [ text "Stedet er stille og rolig, men med kort vei til Kristiansand og Lillesand sentrum og større tettsteder i regionen." ]
                         ]
                     ]
                 , div []
