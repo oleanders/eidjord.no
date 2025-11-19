@@ -17,6 +17,6 @@ bun start
 bun run build
 ```
 
-## Bulma 
+## Pico 
 
-https://bulma.io/documentation/
+https://picocss.com
