@@ -28,3 +28,5 @@ elm-stuff
 
 # editor
 .vscode/
+# package manager lock files
+package-lock.json
