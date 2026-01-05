@@ -102,64 +102,78 @@ view model =
                 NotFound ->
                     ( "Side ikke funnet | eidjord.no", viewNotFoundContent )
     in
-    Browser.Document title [ viewNavbar, content ]
+    Browser.Document title [ viewNavbar, content, viewFooter ]
 
 
 viewNavbar : Html Msg
 viewNavbar =
-    header []
-        [ nav [ class "container-fluid" ]
-            [ ul []
-                [ li [ class "brand" ] [ a [ href "/" ] [ text "eidjord.no" ] ]
-                ]
-            , ul []
-                [ li [ class "" ] [ a [ href "/" ] [ text "Hjem" ] ]
-                , li [ class "" ] [ a [ href "/gard" ] [ text "Gård" ] ]
-                , li [ class "" ] [ a [ href "/om" ] [ text "Om" ] ]
-                ]
+    nav []
+        [ div [ class "brand" ] [ a [ href "/" ] [ text "EIDJORD" ] ]
+        , ul []
+            [ li [] [ a [ href "/" ] [ text "Hjem" ] ]
+            , li [] [ a [ href "/gard" ] [ text "Gård" ] ]
+            , li [] [ a [ href "/om" ] [ text "Om oss" ] ]
             ]
+        ]
+
+
+viewFooter : Html Msg
+viewFooter =
+    footer []
+        [ h3 [] [ text "Eidjord" ]
+        , p [] [ text "Lillesand, Agder" ]
+        , p [ style "font-size" "0.9rem", style "opacity" "0.7" ] [ text "post@eidjord.no" ]
         ]
 
 
 viewForsidenContent : Html Msg
 viewForsidenContent =
-    main_ []
-        [ header [ class "container text-center" ]
-            [ node "hgroup"
-                []
+    div []
+        [ -- Hero Section
+          div [ class "hero" ]
+            [ div [ class "hero-content" ]
                 [ h1 [] [ text "Eidjord i Høvåg" ]
-                , p [] [ text "Et rolig sted ved sjøen med natur, jordbruk og kystkultur" ]
+                , p [] [ text "Natur, jordbruk og kystkultur" ]
+                , a [ href "/gard", class "btn" ] [ text "Utforsk Gården" ]
                 ]
             ]
-        , section [ class "container" ]
-            [ div [ class "grid" ]
-                [ div []
-                    [ article []
-                        [ p [] [ text "Eidjord er et lite sted i Høvåg, i Lillesand kommune i Agder. Området ligger vakkert til ved sjøen, omgitt av skog, åker og skjærgård." ]
-                        , p [] [ text "Høvåg har lange tradisjoner knyttet til fiske og jordbruk, og Eidjord bærer preg av dette landskapet med gårdsdrift og nærhet til naturen." ]
-                        , p [] [ text "Stedet er stille og rolig, men med kort vei til Kristiansand og Lillesand sentrum og større tettsteder i regionen." ]
-                        ]
-                    ]
-                , div []
-                    [ article []
-                        [ h3 [] [ text "Fakta" ]
-                        , ul []
-                            [ li [] [ text "Kommune: Lillesand" ]
-                            , li [] [ text "Fylke: Agder" ]
-                            , li [] [ text "Landskap: Skjærgård, skog og jordbruksland" ]
-                            ]
-                        ]
-                    ]
+
+        -- Intro Text
+        , section [ class "section-text" ]
+            [ h2 [] [ text "Et rolig sted ved sjøen" ]
+            , p [] [ text "Eidjord er et lite sted i Høvåg, omgitt av skog, åker og skjærgård. Her lever vi tett på naturen med fokus på bærekraft og dyrevelferd." ]
+            ]
+
+        -- Cards Grid
+        , section [ class "section-products" ]
+            [ h2 [ class "text-center" ] [ text "Opplev Eidjord" ]
+            , div [ class "grid" ]
+                [ viewCard "/gard"
+                    "/bilder/sauer/IMG_8736.jpeg"
+                    "Gården"
+                    "Småskala drift med høner, kalkuner og sauer. Fokus på dyrevelferd og kvalitet."
+                , viewCard "/om"
+                    "/bilder/IMG_0448.jpeg"
+                    "Naturen"
+                    "Skjærgård, skog og jordbruksland. Et landskap preget av historie og tradisjoner."
+                , viewCard "/om"
+                    "/bilder/IMG_6940.jpeg"
+                    "Om Oss"
+                    "Kontaktinformasjon og historien bak Eidjord."
                 ]
             ]
-        , section [ class "container" ]
-            [ a [ href "/gard", style "text-decoration" "none" ]
-                [ article [ class "card", style "cursor" "pointer" ]
-                    [ header []
-                        [ h3 [] [ text "Eidjord Gård" ] ]
-                    , p [] [ text "På Eidjord Gård finnes det høner, kalkuner og sauer." ]
-                    , p [] [ text "Dyrene går ute store deler av året, og gården drives i småskala med nærhet til naturen." ]
-                    ]
+        ]
+
+
+viewCard : String -> String -> String -> String -> Html Msg
+viewCard linkUrl imageUrl title description =
+    a [ href linkUrl, style "text-decoration" "none" ]
+        [ article [ class "product-card" ]
+            [ div [ class "card-image", style "background-image" ("url('" ++ imageUrl ++ "')") ] []
+            , div [ class "card-content" ]
+                [ h3 [] [ text title ]
+                , p [] [ text description ]
+                , div [ class "card-action" ] [ text "Les mer →" ]
                 ]
             ]
         ]
@@ -167,54 +181,84 @@ viewForsidenContent =
 
 viewGardContent : Html Msg
 viewGardContent =
-    main_ []
-        [ header [ class "container text-center" ]
-            [ node "hgroup"
-                []
-                [ h1 [] [ text "Eidjord Gård" ]
-                , p [] [ text "Småskala gårdsdrift med fokus på dyrevelferd og bærekraft" ]
+    div []
+        [ div [ class "hero", style "height" "60vh", style "background-image" "url('/bilder/IMG_7387.jpeg')", style "background-position" "top center" ]
+            [ div [ class "hero-content" ]
+                [ h1 [] [ text "Livet på Gården" ]
+                , p [] [ text "Dyr, drift og dagligliv" ]
                 ]
             ]
-        , section [ class "container" ]
-            [ div [ class "grid" ]
-                [ div []
-                    [ article []
-                        [ p [] [ text "Eidjord Gård har en lang historie med jordbruk og dyrehold. I dag drives gården med fokus på dyrevelferd og bærekraftige metoder." ]
-                        , p [] [ text "Dyrene på gården får gå fritt ute store deler av året, og beiter i naturlige omgivelser." ]
-                        , p [] [ text "Vi produserer egg, kjøtt og ull i liten skala, med kvalitet fremfor kvantitet som hovedfokus." ]
-                        ]
+        , section [ class "section-text" ]
+            [ p [] [ text "Eidjord Gård har en lang historie med jordbruk og dyrehold. I dag drives gården med fokus på dyrevelferd og bærekraftige metoder. Dyrene på gården får gå fritt ute store deler av året, og beiter i naturlige omgivelser." ]
+            ]
+        , div [ class "animal-sections" ]
+            [ viewAnimalSection
+                { title = "Sauer"
+                , description = "Gammel norsk spelsau holder kulturlandskapet i hevd og gir både ull og kjøtt."
+                , images =
+                    [ "/bilder/sauer/IMG_0001.jpeg"
+                    , "/bilder/sauer/IMG_8729.jpeg"
+                    , "/bilder/sauer/IMG_8736.jpeg"
                     ]
-                , div []
-                    [ article []
-                        [ h3 [] [ text "Dyr på gården" ]
-                        , ul []
-                            [ li [] [ text "Høner: Frittgående høner som legger egg" ]
-                            , li [] [ text "Kalkuner: Oppdrettet for kjøttproduksjon" ]
-                            , li [] [ text "Sauer: Norsk hvit sau som gir både kjøtt og ull" ]
-                            ]
-                        ]
+                }
+            , viewAnimalSection
+                { title = "Høner"
+                , description = "Frittgående høner som lever tett på naturen og leverer egg med rik smak."
+                , images =
+                    [ "/bilder/honer/IMG_3720.jpeg"
+                    , "/bilder/honer/IMG_7142.jpeg"
+                    , "/bilder/honer/IMG_9462.jpeg"
                     ]
-                ]
+                }
+            , viewAnimalSection
+                { title = "Kalkuner"
+                , description = "Nysgjerrige og sosiale kalkuner som vokser opp i trygge omgivelser."
+                , images =
+                    [ "/bilder/kalkuner/IMG_0231.jpeg"
+                    , "/bilder/kalkuner/IMG_0231.jpeg"
+                    , "/bilder/kalkuner/IMG_0231.jpeg"
+                    ]
+                }
             ]
         ]
 
 
+type alias AnimalSection =
+    { title : String
+    , description : String
+    , images : List String
+    }
+
+
+viewAnimalSection : AnimalSection -> Html Msg
+viewAnimalSection animal =
+    section [ class "animal-section" ]
+        [ div [ class "animal-info" ]
+            [ h2 [] [ text animal.title ]
+            , p [] [ text animal.description ]
+            ]
+        , div [ class "animal-gallery" ] (List.map viewAnimalImage animal.images)
+        ]
+
+
+viewAnimalImage : String -> Html Msg
+viewAnimalImage imageUrl =
+    div [ class "animal-photo", style "background-image" ("url('" ++ imageUrl ++ "')") ] []
+
+
 viewOmContent : Html Msg
 viewOmContent =
-    main_ []
-        [ header [ class "container text-center" ]
-            [ node "hgroup"
-                []
-                [ h1 [] [ text "Om eidjord.no" ]
-                , p [] [ text "Informasjon om nettstedet og kontaktinformasjon" ]
-                ]
+    div []
+        [ div [ class "hero", style "height" "50vh", style "background-image" "url('/bilder/IMG_9283.jpeg')" ]
+            [ div [ class "hero-content" ]
+                [ h1 [] [ text "Om oss" ] ]
             ]
-        , section [ class "container" ]
-            [ article []
-                [ p [] [ text "Dette nettstedet er laget for å dele informasjon om Eidjord i Høvåg og gårdsdriften som foregår her." ]
-                , p [] [ text "Vi ønsker å formidle kunnskap om småskala landbruk, dyrehold og livet på landet i Agder." ]
-                , h3 [] [ text "Kontakt" ]
-                , p [] [ text "For spørsmål eller henvendelser, ta kontakt på e-post: post@eidjord.no" ]
+        , section [ class "section-text" ]
+            [ p [] [ text "Dette nettstedet er laget for å dele informasjon om Eidjord i Høvåg og gårdsdriften som foregår her. Vi ønsker å formidle kunnskap om småskala landbruk, dyrehold og livet på landet i Agder." ]
+            , div [ style "margin-top" "3rem", style "padding" "2rem", style "background" "#fff", style "box-shadow" "0 4px 20px rgba(0,0,0,0.05)" ]
+                [ h3 [] [ text "Kontakt" ]
+                , p [] [ text "Har du spørsmål om gården eller produktene våre?" ]
+                , a [ href "mailto:post@eidjord.no", class "btn" ] [ text "Send oss en e-post" ]
                 ]
             ]
         ]
@@ -222,21 +266,10 @@ viewOmContent =
 
 viewNotFoundContent : Html Msg
 viewNotFoundContent =
-    main_ []
-        [ header [ class "container text-center" ]
-            [ node "hgroup"
-                []
-                [ h1 [] [ text "404 - Side ikke funnet" ]
-                , p [] [ text "Beklager, men siden du leter etter finnes ikke." ]
-                ]
-            ]
-        , section [ class "container" ]
-            [ article []
-                [ p [] [ text "Du kan gå tilbake til " ]
-                , a [ href "/" ] [ text "forsiden" ]
-                , text " eller prøve en av lenkene i menyen ovenfor."
-                ]
-            ]
+    div [ class "section-text", style "padding-top" "15vh" ]
+        [ h1 [] [ text "404" ]
+        , p [] [ text "Beklager, vi fant ikke siden du lette etter." ]
+        , a [ href "/", class "btn" ] [ text "Gå hjem" ]
         ]
 
 
