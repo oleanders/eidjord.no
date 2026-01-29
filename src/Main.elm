@@ -4,6 +4,8 @@ import Browser
 import Browser.Navigation as Nav
 import Html exposing (..)
 import Html.Attributes exposing (..)
+import Html.Events exposing (on)
+import Json.Decode as Decode
 import Url
 
 
@@ -22,7 +24,27 @@ type alias Model =
     { key : Nav.Key
     , url : Url.Url
     , route : Route
+    , imagesLoaded : Int
+    , totalImages : Int
+    , preloadComplete : Bool
     }
+
+
+allImages : List String
+allImages =
+    [ "/bilder/sauer/IMG_8736.jpeg"
+    , "/bilder/IMG_0448.jpeg"
+    , "/bilder/IMG_6940.jpeg"
+    , "/bilder/IMG_7387.jpeg"
+    , "/bilder/IMG_9283.jpeg"
+    , "/bilder/sauer/IMG_0001.jpeg"
+    , "/bilder/sauer/IMG_8729.jpeg"
+    , "/bilder/sauer/IMG_8736.jpeg"
+    , "/bilder/honer/IMG_3720.jpeg"
+    , "/bilder/honer/IMG_7142.jpeg"
+    , "/bilder/honer/IMG_9462.jpeg"
+    , "/bilder/kalkuner/IMG_0231.jpeg"
+    ]
 
 
 parseUrl : Url.Url -> Route
@@ -43,7 +65,11 @@ parseUrl url =
 
 init : () -> Url.Url -> Nav.Key -> ( Model, Cmd Msg )
 init flags url key =
-    ( Model key url (parseUrl url), Cmd.none )
+    let
+        model = 
+            Model key url (parseUrl url) 0 (List.length allImages) False
+    in
+    ( model, Cmd.none )
 
 
 
@@ -53,6 +79,7 @@ init flags url key =
 type Msg
     = LinkClicked Browser.UrlRequest
     | UrlChanged Url.Url
+    | ImageLoaded
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -68,6 +95,18 @@ update msg model =
 
         UrlChanged url ->
             ( { model | url = url, route = parseUrl url }
+            , Cmd.none
+            )
+
+        ImageLoaded ->
+            let
+                newLoadedCount = model.imagesLoaded + 1
+                isComplete = newLoadedCount >= model.totalImages
+            in
+            ( { model 
+                | imagesLoaded = newLoadedCount
+                , preloadComplete = isComplete
+              }
             , Cmd.none
             )
 
@@ -102,7 +141,47 @@ view model =
                 NotFound ->
                     ( "Side ikke funnet | eidjord.no", viewNotFoundContent )
     in
-    Browser.Document title [ viewNavbar, content, viewFooter ]
+    Browser.Document title 
+        [ if model.preloadComplete then
+            div [] [ viewNavbar, content, viewFooter ]
+          else
+            viewPreloader model
+        ]
+
+
+viewPreloader : Model -> Html Msg
+viewPreloader model =
+    let
+        progressPercentage = 
+            toFloat model.imagesLoaded / toFloat model.totalImages * 100
+            |> round
+    in
+    div [ style "position" "fixed", style "top" "0", style "left" "0", style "width" "100%", style "height" "100vh", style "background" "#f8f9fa", style "display" "flex", style "flex-direction" "column", style "align-items" "center", style "justify-content" "center", style "z-index" "9999" ]
+        [ h2 [ style "margin-bottom" "2rem", style "color" "#495057" ] [ text "Laster Eidjord..." ]
+        , div [ style "width" "300px", style "max-width" "90%" ]
+            [ div [ style "background" "#e9ecef", style "height" "8px", style "border-radius" "4px", style "overflow" "hidden" ]
+                [ div [ style "background" "#007bff", style "height" "100%", style "width" (String.fromInt progressPercentage ++ "%"), style "transition" "width 0.3s ease" ] [] ]
+            ]
+        , p [ style "margin-top" "1rem", style "color" "#6c757d", style "font-size" "0.9rem" ] 
+            [ text (String.fromInt model.imagesLoaded ++ " av " ++ String.fromInt model.totalImages ++ " bilder lastet") ]
+        , viewPreloadImages allImages
+        ]
+
+
+viewPreloadImages : List String -> Html Msg
+viewPreloadImages images =
+    div [ style "display" "none" ] (List.map viewPreloadImage images)
+
+
+viewPreloadImage : String -> Html Msg
+viewPreloadImage imageUrl =
+    img
+        [ src imageUrl
+        , alt ""
+        , attribute "aria-hidden" "true"
+        , on "load" (Decode.succeed ImageLoaded)
+        ]
+        []
 
 
 viewNavbar : Html Msg
