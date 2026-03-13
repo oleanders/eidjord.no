@@ -32,18 +32,18 @@ type alias Model =
 
 allImages : List String
 allImages =
-    [ "/bilder/sauer/IMG_8736.jpeg"
+    [ "/bilder/IMG_8736.jpeg"
     , "/bilder/IMG_0448.jpeg"
     , "/bilder/IMG_6940.jpeg"
     , "/bilder/IMG_7387.jpeg"
     , "/bilder/IMG_9283.jpeg"
-    , "/bilder/sauer/IMG_0001.jpeg"
-    , "/bilder/sauer/IMG_8729.jpeg"
-    , "/bilder/sauer/IMG_8736.jpeg"
-    , "/bilder/honer/IMG_3720.jpeg"
-    , "/bilder/honer/IMG_7142.jpeg"
-    , "/bilder/honer/IMG_9462.jpeg"
-    , "/bilder/kalkuner/IMG_0231.jpeg"
+    , "/bilder/IMG_0001.jpeg"
+    , "/bilder/IMG_8729.jpeg"
+    , "/bilder/IMG_8736.jpeg"
+    , "/bilder/IMG_3720.jpeg"
+    , "/bilder/IMG_7142.jpeg"
+    , "/bilder/IMG_9462.jpeg"
+    , "/bilder/IMG_0231.jpeg"
     ]
 
 
@@ -66,7 +66,7 @@ parseUrl url =
 init : () -> Url.Url -> Nav.Key -> ( Model, Cmd Msg )
 init flags url key =
     let
-        model = 
+        model =
             Model key url (parseUrl url) 0 (List.length allImages) False
     in
     ( model, Cmd.none )
@@ -100,10 +100,13 @@ update msg model =
 
         ImageLoaded ->
             let
-                newLoadedCount = model.imagesLoaded + 1
-                isComplete = newLoadedCount >= model.totalImages
+                newLoadedCount =
+                    model.imagesLoaded + 1
+
+                isComplete =
+                    newLoadedCount >= model.totalImages
             in
-            ( { model 
+            ( { model
                 | imagesLoaded = newLoadedCount
                 , preloadComplete = isComplete
               }
@@ -141,9 +144,10 @@ view model =
                 NotFound ->
                     ( "Side ikke funnet | eidjord.no", viewNotFoundContent )
     in
-    Browser.Document title 
+    Browser.Document title
         [ if model.preloadComplete then
             div [] [ viewNavbar, content, viewFooter ]
+
           else
             viewPreloader model
         ]
@@ -152,9 +156,11 @@ view model =
 viewPreloader : Model -> Html Msg
 viewPreloader model =
     let
-        progressPercentage = 
-            toFloat model.imagesLoaded / toFloat model.totalImages * 100
-            |> round
+        progressPercentage =
+            toFloat model.imagesLoaded
+                / toFloat model.totalImages
+                * 100
+                |> round
     in
     div [ style "position" "fixed", style "top" "0", style "left" "0", style "width" "100%", style "height" "100vh", style "background" "#f8f9fa", style "display" "flex", style "flex-direction" "column", style "align-items" "center", style "justify-content" "center", style "z-index" "9999" ]
         [ h2 [ style "margin-bottom" "2rem", style "color" "#495057" ] [ text "Laster Eidjord..." ]
@@ -162,7 +168,7 @@ viewPreloader model =
             [ div [ style "background" "#e9ecef", style "height" "8px", style "border-radius" "4px", style "overflow" "hidden" ]
                 [ div [ style "background" "#007bff", style "height" "100%", style "width" (String.fromInt progressPercentage ++ "%"), style "transition" "width 0.3s ease" ] [] ]
             ]
-        , p [ style "margin-top" "1rem", style "color" "#6c757d", style "font-size" "0.9rem" ] 
+        , p [ style "margin-top" "1rem", style "color" "#6c757d", style "font-size" "0.9rem" ]
             [ text (String.fromInt model.imagesLoaded ++ " av " ++ String.fromInt model.totalImages ++ " bilder lastet") ]
         , viewPreloadImages allImages
         ]
@@ -275,27 +281,27 @@ viewGardContent =
                 { title = "Sauer"
                 , description = "Gammel norsk spelsau holder kulturlandskapet i hevd og gir både ull og kjøtt."
                 , images =
-                    [ "/bilder/sauer/IMG_0001.jpeg"
-                    , "/bilder/sauer/IMG_8729.jpeg"
-                    , "/bilder/sauer/IMG_8736.jpeg"
+                    [ "/bilder/IMG_0001.jpeg"
+                    , "/bilder/IMG_8729.jpeg"
+                    , "/bilder/IMG_8736.jpeg"
                     ]
                 }
             , viewAnimalSection
                 { title = "Høner"
                 , description = "Frittgående høner som lever tett på naturen og leverer egg med rik smak."
                 , images =
-                    [ "/bilder/honer/IMG_3720.jpeg"
-                    , "/bilder/honer/IMG_7142.jpeg"
-                    , "/bilder/honer/IMG_9462.jpeg"
+                    [ "/bilder/IMG_3720.jpeg"
+                    , "/bilder/IMG_7142.jpeg"
+                    , "/bilder/IMG_9462.jpeg"
                     ]
                 }
             , viewAnimalSection
                 { title = "Kalkuner"
                 , description = "Nysgjerrige og sosiale kalkuner som vokser opp i trygge omgivelser."
                 , images =
-                    [ "/bilder/kalkuner/IMG_0231.jpeg"
-                    , "/bilder/kalkuner/IMG_0231.jpeg"
-                    , "/bilder/kalkuner/IMG_0231.jpeg"
+                    [ "/bilder/IMG_0231.jpeg"
+                    , "/bilder/IMG_0231.jpeg"
+                    , "/bilder/IMG_0231.jpeg"
                     ]
                 }
             ]
