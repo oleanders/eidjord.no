@@ -6,6 +6,8 @@ import Html exposing (..)
 import Html.Attributes exposing (..)
 import Html.Events exposing (on)
 import Json.Decode as Decode
+import Process
+import Task
 import Url
 
 
@@ -27,6 +29,7 @@ type alias Model =
     , imagesLoaded : Int
     , totalImages : Int
     , preloadComplete : Bool
+    , showPreloader : Bool
     }
 
 
@@ -67,9 +70,9 @@ init : () -> Url.Url -> Nav.Key -> ( Model, Cmd Msg )
 init flags url key =
     let
         model =
-            Model key url (parseUrl url) 0 (List.length allImages) False
+            Model key url (parseUrl url) 0 (List.length allImages) False False
     in
-    ( model, Cmd.none )
+    ( model, startPreloaderTimer )
 
 
 
@@ -80,6 +83,7 @@ type Msg
     = LinkClicked Browser.UrlRequest
     | UrlChanged Url.Url
     | ImageLoaded
+    | ShowPreloader
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -112,6 +116,13 @@ update msg model =
               }
             , Cmd.none
             )
+
+        ShowPreloader ->
+            if model.preloadComplete then
+                ( model, Cmd.none )
+
+            else
+                ( { model | showPreloader = True }, Cmd.none )
 
 
 
@@ -148,9 +159,18 @@ view model =
         [ if model.preloadComplete then
             div [] [ viewNavbar, content, viewFooter ]
 
-          else
+          else if model.showPreloader then
             viewPreloader model
+
+          else
+            text ""
         ]
+
+
+startPreloaderTimer : Cmd Msg
+startPreloaderTimer =
+    Process.sleep 1200
+        |> Task.perform (\_ -> ShowPreloader)
 
 
 viewPreloader : Model -> Html Msg
@@ -219,7 +239,7 @@ viewForsidenContent =
             [ div [ class "hero-content" ]
                 [ h1 [] [ text "Eidjord i Høvåg" ]
                 , p [] [ text "Natur, jordbruk og kystkultur" ]
-                , a [ href "/gard", class "btn" ] [ text "Utforsk Gården" ]
+                , a [ href "/gard", class "btn" ] [ text "Utforsk gården" ]
                 ]
             ]
 
@@ -269,12 +289,12 @@ viewGardContent =
     div []
         [ div [ class "hero", style "height" "60vh", style "background-image" "url('/bilder/IMG_7387.jpeg')", style "background-position" "top center" ]
             [ div [ class "hero-content" ]
-                [ h1 [] [ text "Livet på Gården" ]
+                [ h1 [] [ text "Livet på gården" ]
                 , p [] [ text "Dyr, drift og dagligliv" ]
                 ]
             ]
         , section [ class "section-text" ]
-            [ p [] [ text "Eidjord Gård har en lang historie med jordbruk og dyrehold. I dag drives gården med fokus på dyrevelferd og bærekraftige metoder. Dyrene på gården får gå fritt ute store deler av året, og beiter i naturlige omgivelser." ]
+            [ p [] [ text "Eidjord gård har en lang historie med jordbruk og dyrehold. I dag drives gården med fokus på dyrevelferd og bærekraftige metoder. Dyrene på gården får gå fritt ute store deler av året, og beiter i naturlige omgivelser." ]
             ]
         , div [ class "animal-sections" ]
             [ viewAnimalSection
