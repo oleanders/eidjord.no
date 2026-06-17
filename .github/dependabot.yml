@@ -20,3 +20,12 @@ updates:
     - "github-actions"
   assignees: 
     - "oleanders"
+
+- package-ecosystem: "elm"
+  directory: "/"
+  schedule:
+    interval: "daily"
+  labels:
+    - "elm"
+  assignees: 
+    - "oleanders"

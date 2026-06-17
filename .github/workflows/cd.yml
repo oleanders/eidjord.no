@@ -6,17 +6,21 @@ jobs:
   build: 
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v5
+      
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
       - name: Build eidjord.no
         run: |
-          npm install
-          npm run build
+          bun install
+          bun run build
 
       - uses: actions/upload-artifact@master
         with:
           name: build
           path: |
-            out/
+            dist/
             firebase.json
   
   publish-beta:

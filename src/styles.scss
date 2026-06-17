@@ -1,0 +1,363 @@
+@use "sass:color";
+@use "@picocss/pico/scss/pico";
+
+$primary-color: #3e8ed0;
+
+nav {
+  background-color: $primary-color;
+  
+  a {
+    color: white;
+    
+    &:hover {
+      background-color: color.adjust($primary-color, $lightness: -10%);
+    }
+  }
+}
+
+article.card {
+  transition: transform 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+/* Custom site styles (previously in public/styles.css) */
+:root {
+  --color-primary: #2e4a33; /* Dyp skogsgrønn */
+  --color-secondary: #d4a373; /* Hvete/Gull */
+  --color-accent: #bc6c25; /* Terracotta */
+  --color-bg: #f9f7f2; /* Eggeskall */
+  --color-surface: #ffffff;
+  --color-text: #2c2c2c;
+  --font-heading: "Georgia", "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, sans-serif;
+  --spacing-unit: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+/* --- Navigation --- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 5%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  color: white; /* Alltid hvit tekst på toppen av hero */
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
+}
+
+nav .brand {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+nav a {
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+nav a:hover {
+  opacity: 1;
+  color: var(--color-secondary);
+}
+
+/* --- Hero Section (Parallax) --- */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+  /* Fallback color / Gradient */
+  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)),
+              url('/bilder/IMG_7567.jpeg');
+  background-size: cover;
+  background-position: bottom center;
+  background-attachment: scroll; /* Parallax (fixed) kan av og til skape problemer på mobil/uvanlige aspekter, endrer til scroll for sikkerhets skyld, eller vi kan beholde fixed og bare endre posisjon */
+}
+
+.hero-content {
+  max-width: 800px;
+  padding: 2rem;
+  animation: fadeUp 1.5s ease-out;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  color: white;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero p {
+  font-size: 1.5rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* --- Product Grid --- */
+.section-products {
+  padding: 5rem 5%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.product-card {
+  background: var(--color-surface);
+  border-radius: 1px; /* Litt kantete for modern look */
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.card-image {
+  height: 250px;
+  background-color: #e0e0e0;
+  background-size: cover;
+  background-position: center;
+}
+
+.card-content {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-content p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.card-action {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-weight: bold;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+/* --- Text Sections --- */
+.section-text {
+  padding: 5rem 5%;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-text p {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+/* --- Animal Sections --- */
+.animal-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+  padding: 0 5% 5rem;
+}
+
+.animal-section {
+  background: var(--color-surface);
+  border-radius: 12px;
+  padding: 0;
+  box-shadow: 0 20px 60px rgba(46, 74, 51, 0.15);
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  grid-template-areas: "gallery info";
+  column-gap: 1rem;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.animal-info {
+  grid-area: info;
+  max-width: 560px;
+  padding: 1.4rem;
+  margin: 0;
+}
+
+.animal-gallery {
+  grid-area: gallery;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.animal-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0;
+  opacity: 0;
+  animation: animalFade 12s infinite;
+}
+
+.animal-photo:nth-child(1) { animation-delay: 0s; }
+.animal-photo:nth-child(2) { animation-delay: 4s; }
+.animal-photo:nth-child(3) { animation-delay: 8s; }
+
+@media (max-width: 768px) {
+  .animal-section {
+    padding: 0;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "gallery"
+      "info";
+    row-gap: 0;
+  }
+
+  .animal-sections {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .animal-gallery {
+    width: 100%;
+    height: 260px;
+    min-height: 260px;
+  }
+
+  .animal-info {
+    padding: 1.5rem;
+  }
+
+  .animal-photo {
+    animation-duration: 10s;
+  }
+}
+
+@keyframes animalFade {
+  0% { opacity: 0; }
+  5% { opacity: 1; }
+  30% { opacity: 1; }
+  40% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* --- Footer --- */
+footer {
+  background-color: var(--color-primary);
+  color: #fdfbf7;
+  padding: 3rem 5%;
+  text-align: center;
+}
+
+footer h3 {
+  color: var(--color-secondary);
+}
+
+footer p,
+footer a {
+  color: #fdfbf7;
+  opacity: 0.9;
+}
+
+footer a:hover {
+  opacity: 1;
+}
+
+/* --- Animations --- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Utilities --- */
+.text-center { text-align: center; }
+.btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background-color: var(--color-secondary);
+  color: white;
+  font-weight: bold;
+  border-radius: 50px;
+  margin-top: 2rem;
+  transition: background 0.3s ease;
+}
+.btn:hover {
+  background-color: var(--color-accent);
+  color: white;
+}

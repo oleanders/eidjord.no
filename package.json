@@ -1,29 +1,27 @@
 {
   "name": "eidjord.no",
-  "version": "0.1.0",
-  "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "public": "mkdir -p dist && cp -r public/* dist/",
+    "scss": "sass --load-path=node_modules src/styles.scss dist/styles.css",
+    
+    "build:elm": "elm-watch make --optimize",
+    "build": "bun run public && bun run scss && bun run build:elm",
+    
+    "dev:elm": "elm-watch hot",
+    "dev": "concurrently 'bun run public' 'bun run scss --watch' 'bun run dev:elm'",
+    
+    "start": "bun run dev",
+
+    "clean": "rm -rf dist && rm -rf node_modules && rm -rf elm-stuff"
   },
   "dependencies": {
-    "@heroicons/react": "^2.2.0",
-    "heroicons": "^2.2.0",
-    "next": "16.2.9",
-    "react": "^19",
-    "react-dom": "^19"
+    "@picocss/pico": "^2.1.1"
   },
   "devDependencies": {
-    "@types/node": "^25",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "autoprefixer": "^10",
-    "eslint": "^10",
-    "eslint-config-next": "16.2.9",
-    "postcss": "^8",
-    "tailwindcss": "^4",
-    "typescript": "^6"
+    "elm": "^0.19.1-6",
+    "elm-format": "^0.8.8",
+    "elm-watch": "^2.0.0-beta.7",
+    "sass": "^1.93.0",
+    "concurrently": "^9.2.1"
   }
 }
