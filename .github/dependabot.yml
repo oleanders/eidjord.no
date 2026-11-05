@@ -10,6 +10,10 @@ updates:
     - "npm"
   assignees: 
     - "oleanders"
+  groups:
+    bun:
+      patterns:
+        - "*"
 
 - package-ecosystem: "github-actions"
   directory: "/"
@@ -20,6 +24,10 @@ updates:
     - "github-actions"
   assignees: 
     - "oleanders"
+  groups:
+    github-actions:
+      patterns:
+        - "*"
 
 - package-ecosystem: "elm"
   directory: "/"
@@ -29,3 +37,7 @@ updates:
     - "elm"
   assignees: 
     - "oleanders"
+  groups:
+    elm:
+      patterns:
+        - "*"

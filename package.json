@@ -5,7 +5,7 @@
     "scss": "sass --load-path=node_modules src/styles.scss dist/styles.css",
     
     "build:elm": "elm-watch make --optimize",
-    "build": "bun run public && bun run scss && bun run build:elm",
+    "build": "rm -rf dist && bun run public && bun run scss && bun run build:elm",
     
     "dev:elm": "elm-watch hot",
     "dev": "concurrently 'bun run public' 'bun run scss --watch' 'bun run dev:elm'",
