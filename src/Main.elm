@@ -1,4 +1,4 @@
-module Main exposing (main)
+port module Main exposing (main)
 
 import Browser
 import Browser.Navigation as Nav
@@ -6,9 +6,10 @@ import Html exposing (..)
 import Html.Attributes exposing (..)
 import Html.Events exposing (on)
 import Json.Decode as Decode
-import Process
-import Task
 import Url
+
+
+port windowLoaded : (Bool -> msg) -> Sub msg
 
 
 
@@ -28,14 +29,15 @@ type alias Model =
     , route : Route
     , imagesLoaded : Int
     , totalImages : Int
+    , preloadStarted : Bool
     , preloadComplete : Bool
-    , showPreloader : Bool
     }
 
 
 allImages : List String
 allImages =
-    [ "/bilder/IMG_8736.jpeg"
+    [ "/bilder/IMG_7567.jpeg"
+    , "/bilder/IMG_8736.jpeg"
     , "/bilder/IMG_0448.jpeg"
     , "/bilder/IMG_6940.jpeg"
     , "/bilder/IMG_7387.jpeg"
@@ -72,7 +74,7 @@ init flags url key =
         model =
             Model key url (parseUrl url) 0 (List.length allImages) False False
     in
-    ( model, startPreloaderTimer )
+    ( model, Cmd.none )
 
 
 
@@ -83,7 +85,7 @@ type Msg
     = LinkClicked Browser.UrlRequest
     | UrlChanged Url.Url
     | ImageLoaded
-    | ShowPreloader
+    | WindowLoaded Bool
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -117,12 +119,8 @@ update msg model =
             , Cmd.none
             )
 
-        ShowPreloader ->
-            if model.preloadComplete then
-                ( model, Cmd.none )
-
-            else
-                ( { model | showPreloader = True }, Cmd.none )
+        WindowLoaded _ ->
+            ( { model | preloadStarted = True }, Cmd.none )
 
 
 
@@ -131,7 +129,7 @@ update msg model =
 
 subscriptions : Model -> Sub Msg
 subscriptions _ =
-    Sub.none
+    windowLoaded WindowLoaded
 
 
 
@@ -156,42 +154,29 @@ view model =
                     ( "Side ikke funnet | eidjord.no", viewNotFoundContent )
     in
     Browser.Document title
-        [ if model.preloadComplete then
-            div [] [ viewNavbar, content, viewFooter ]
-
-          else if model.showPreloader then
-            viewPreloader model
+        [ viewNavbar
+        , content
+        , viewFooter
+        , viewPreloadSpinner model
+        , if model.preloadStarted then
+            viewPreloadImages allImages
 
           else
             text ""
         ]
 
 
-startPreloaderTimer : Cmd Msg
-startPreloaderTimer =
-    Process.sleep 1200
-        |> Task.perform (\_ -> ShowPreloader)
+viewPreloadSpinner : Model -> Html Msg
+viewPreloadSpinner model =
+    if not model.preloadStarted || model.preloadComplete then
+        text ""
 
-
-viewPreloader : Model -> Html Msg
-viewPreloader model =
-    let
-        progressPercentage =
-            toFloat model.imagesLoaded
-                / toFloat model.totalImages
-                * 100
-                |> round
-    in
-    div [ style "position" "fixed", style "top" "0", style "left" "0", style "width" "100%", style "height" "100vh", style "background" "#f8f9fa", style "display" "flex", style "flex-direction" "column", style "align-items" "center", style "justify-content" "center", style "z-index" "9999" ]
-        [ h2 [ style "margin-bottom" "2rem", style "color" "#495057" ] [ text "Laster Eidjord..." ]
-        , div [ style "width" "300px", style "max-width" "90%" ]
-            [ div [ style "background" "#e9ecef", style "height" "8px", style "border-radius" "4px", style "overflow" "hidden" ]
-                [ div [ style "background" "#007bff", style "height" "100%", style "width" (String.fromInt progressPercentage ++ "%"), style "transition" "width 0.3s ease" ] [] ]
+    else
+        div
+            [ class "preload-spinner"
+            , attribute "aria-hidden" "true"
             ]
-        , p [ style "margin-top" "1rem", style "color" "#6c757d", style "font-size" "0.9rem" ]
-            [ text (String.fromInt model.imagesLoaded ++ " av " ++ String.fromInt model.totalImages ++ " bilder lastet") ]
-        , viewPreloadImages allImages
-        ]
+            []
 
 
 viewPreloadImages : List String -> Html Msg
@@ -206,6 +191,7 @@ viewPreloadImage imageUrl =
         , alt ""
         , attribute "aria-hidden" "true"
         , on "load" (Decode.succeed ImageLoaded)
+        , on "error" (Decode.succeed ImageLoaded)
         ]
         []
 
@@ -226,7 +212,7 @@ viewFooter : Html Msg
 viewFooter =
     footer []
         [ h3 [] [ text "Eidjord" ]
-        , p [] [ text "Lillesand, Agder" ]
+        , p [] [ text "Høvåg → Lillesand → Agder" ]
         , p [ style "font-size" "0.9rem", style "opacity" "0.7" ] [ text "post@eidjord.no" ]
         ]
 

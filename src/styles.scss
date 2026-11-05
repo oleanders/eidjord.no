@@ -345,6 +345,44 @@ footer a:hover {
   }
 }
 
+/* --- Fade-in for bilder som lastes inn --- */
+.card-image {
+  transition: opacity 0.6s ease;
+}
+
+.card-image.media-pending {
+  opacity: 0;
+}
+
+.card-image.media-loaded {
+  opacity: 1;
+}
+
+.animal-photo.media-pending {
+  animation-play-state: paused;
+}
+
+/* --- Background preload indicator --- */
+.preload-spinner {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 3px solid rgba(46, 74, 51, 0.15);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* --- Utilities --- */
 .text-center { text-align: center; }
 .btn {
