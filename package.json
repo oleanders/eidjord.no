@@ -20,8 +20,8 @@
   "devDependencies": {
     "elm": "^0.19.1-6",
     "elm-format": "^0.8.8",
-    "elm-watch": "^2.0.0-beta.7",
-    "sass": "^1.93.0",
+    "elm-watch": "^2.0.0-beta.15",
+    "sass": "^1.107.1",
     "concurrently": "^10.0.3"
   }
 }
