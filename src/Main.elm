@@ -240,7 +240,7 @@ viewForsidenContent =
             [ h2 [ class "text-center" ] [ text "Opplev Eidjord" ]
             , div [ class "grid" ]
                 [ viewCard "/gard"
-                    "/bilder/sauer/IMG_8736.jpeg"
+                    "/bilder/IMG_8736.jpeg"
                     "Gården"
                     "Småskala drift med høner, kalkuner og sauer. Fokus på dyrevelferd og kvalitet."
                 , viewCard "/om"
