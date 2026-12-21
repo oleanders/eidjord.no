@@ -1,5 +1,6 @@
 {
   "name": "eidjord.no",
+  "license": "MIT",
   "scripts": {
     "public": "mkdir -p dist && cp -r public/* dist/",
     "scss": "sass --load-path=node_modules src/styles.scss dist/styles.css",
